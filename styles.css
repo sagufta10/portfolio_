@@ -1,0 +1,99 @@
+
+:root{
+  --bg-light:#f6f8fb;
+  --surface-light:#ffffff;
+  --muted-light:#5b6b7a;
+  --accent:#7be2ff;
+  --neon:#66f0ff;
+  --bg-dark:#071022;
+  --surface-dark: rgba(255,255,255,0.03);
+  --muted-dark:#9fb0c3;
+  --card-blur:8px;
+  --maxw:1100px;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto; margin:0; -webkit-font-smoothing:antialiased;}
+.container{width:92%; max-width:var(--maxw); margin:0 auto; padding:22px}
+a{color:inherit}
+
+/* theme variables (light default) */
+body.light{
+  background:var(--bg-light);
+  color:#0b1a2b;
+}
+body.light .card{background:var(--surface-light); border:1px solid rgba(10,20,30,0.04); box-shadow:0 8px 30px rgba(15,25,35,0.04); color:inherit}
+body.light .muted{color:var(--muted-light)}
+body.light .accent{color:var(--accent)}
+body.light .nav a{color:#243342}
+
+/* dark theme overrides */
+body.dark{
+  background:linear-gradient(180deg,var(--bg-dark), #03060a);
+  color:#dcefff;
+}
+body.dark .card{background:var(--surface-dark); border:1px solid rgba(120,150,180,0.04); color:inherit}
+body.dark .muted{color:var(--muted-dark)}
+body.dark .accent{color:var(--neon)}
+body.dark .nav a{color:var(--muted-dark)}
+
+.site-header{position:fixed; top:12px; left:0; right:0; z-index:40; pointer-events:none}
+.header-inner{display:flex; justify-content:space-between; align-items:center; pointer-events:auto; background:transparent}
+.brand{display:flex; align-items:center; gap:12px}
+.avatar{width:64px; height:64px; border-radius:12px; object-fit:cover; border:3px solid rgba(255,255,255,0.06)}
+.brand h1{margin:0; font-size:18px}
+.tagline{font-size:12px; color:var(--muted-light)}
+.nav{display:flex; gap:12px; align-items:center}
+.nav a{padding:8px 10px; text-decoration:none; border-radius:8px; font-size:14px}
+.nav .btn{background:linear-gradient(90deg,var(--neon),var(--accent)); color:#00101a; padding:8px 12px; border-radius:8px; text-decoration:none; font-weight:600}
+#themeToggle{padding:8px 10px; border-radius:8px; background:transparent; border:1px solid rgba(0,0,0,0.06); cursor:pointer}
+
+/* Canvas background full bleed */
+#canvas-wrap{position:fixed; inset:0; z-index:0; pointer-events:none}
+#bg{width:100%; height:100%; display:block}
+
+/* Main content sits above canvas */
+.main{position:relative; z-index:2; margin-top:110px; margin-bottom:50px; display:block}
+.card{backdrop-filter: blur(var(--card-blur)); padding:18px; border-radius:14px; margin-bottom:18px}
+
+/* Hero */
+#hero{display:flex; gap:18px; align-items:center; padding:28px}
+.hero-left{flex:1}
+.hero-right{width:320px; height:320px; display:flex; align-items:center; justify-content:center; border-radius:12px; overflow:hidden; position:relative}
+.hero-right .three-fallback{display:none}
+h2{font-size:28px; margin:0 0 12px}
+.lead{color:rgba(0,0,0,0.6)}
+body.dark .lead{color:var(--muted-dark)}
+.accent{color:var(--neon); font-weight:700}
+.cta-row{display:flex; gap:12px; margin-top:14px}
+.cta{padding:10px 14px; border-radius:10px; text-decoration:none; background:linear-gradient(90deg, rgba(123,226,255,0.06), rgba(102,240,255,0.08)); color:var(--neon); border:1px solid rgba(102,240,255,0.08); font-weight:600}
+.cta.outline{background:transparent; border:1px solid rgba(0,0,0,0.06)}
+
+/* Grid */
+.grid{display:grid; grid-template-columns:1fr; gap:12px}
+.project{padding:12px; border-radius:10px}
+.project-gallery{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.project-gallery img{width:120px; height:80px; object-fit:cover; border-radius:8px}
+
+/* Footer */
+.site-footer{padding:22px 0; text-align:center; color:var(--muted-light); border-top:1px solid rgba(0,0,0,0.04)}
+
+/* responsive layout */
+@media(min-width:900px){
+  .main{display:grid; grid-template-columns: 1fr 420px; gap:22px}
+  #projects, #about {grid-column:1}
+  #experience, #contact {grid-column:2}
+  #hero{grid-column:1/3}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-right{width:420px;height:420px}
+}
+
+/* small screens */
+@media(max-width:599px){
+  .nav a{display:none}
+  .avatar{width:48px;height:48px}
+  .main{margin-top:80px}
+  h2{font-size:20px}
+}
